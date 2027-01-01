@@ -1,0 +1,16 @@
+[package]
+name = "stillwood_editor"
+version = "0.1.0"
+edition = "2024"
+description = "Level editor for games made with Stillwood: runs inside the game"
+
+[dependencies]
+stillwood = { path = "../engine" }
+stillwood_kit = { path = "../kit" }
+# Reads pictures for the previews.
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "bmp", "tga"] }
+# Letters for screens, the same file that egui draws with.
+epaint_default_fonts = "0.36"
+bevy = { version = "0.20.1", default-features = false, features = ["3d", "ui", "free_camera", "file_watcher"] }
+bevy_egui = { version = "0.43.2", default-features = false, features = ["default_fonts", "render", "manage_clipboard"] }
+bevy-inspector-egui = { version = "0.38", default-features = false, features = ["bevy"] }

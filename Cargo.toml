@@ -1,0 +1,49 @@
+[workspace]
+members = ["engine", "editor", "guest", "kit", "studio"]
+
+[package]
+name = "realistic_bevy"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+stillwood = { path = "engine" }
+stillwood_kit = { path = "kit" }
+stillwood_editor = { path = "editor", optional = true }
+bevy = { version = "0.20.1", default-features = false, features = ["3d", "ui", "free_camera"] }
+
+[features]
+# The level editor, with files loaded again when they change.
+editor = ["dep:stillwood_editor"]
+# Code loaded again while the program runs. Needs `dx`, see tools/hot.sh.
+hot = ["editor", "bevy/hotpatching"]
+# Writes a trace-*.json for https://ui.perfetto.dev
+trace = ["stillwood/trace"]
+
+[profile.release]
+opt-level = 3
+debug = false
+strip = true
+lto = false
+codegen-units = 16
+incremental = false
+
+# For tools/hot.sh. Libraries are fast. The game itself must stay at 0: from 1 on, its parts share private names,
+# and linking fails ("undefined hidden symbol") when the program is started again after a patch.
+[profile.hot]
+inherits = "dev"
+debug = false
+opt-level = 0
+
+[profile.hot.package."*"]
+opt-level = 3
+
+[profile.hot.package.stillwood]
+opt-level = 3
+
+[profile.hot.package.stillwood_kit]
+opt-level = 3
+
+# Bevy's renderer with one line changed, see vendor/README.md.
+[patch.crates-io]
+bevy_render = { path = "vendor/bevy_render" }

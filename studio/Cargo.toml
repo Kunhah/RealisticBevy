@@ -1,0 +1,16 @@
+[package]
+name = "stillwood_studio"
+version = "0.1.0"
+edition = "2024"
+description = "Make games with Stillwood on the screen, without writing code"
+
+[[bin]]
+name = "stillwood-studio"
+path = "src/main.rs"
+
+[dependencies]
+stillwood = { path = "../engine" }
+stillwood_kit = { path = "../kit" }
+stillwood_editor = { path = "../editor" }
+bevy = { version = "0.20.1", default-features = false, features = ["3d", "2d", "ui"] }
+bevy_egui = { version = "0.43.2", default-features = false, features = ["default_fonts", "render"] }

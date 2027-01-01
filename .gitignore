@@ -1,0 +1,10 @@
+/target
+/captures
+/assets/baked
+settings.txt
+/saves
+controls.txt
+/assets/trash
+__pycache__
+# Another project, by someone else
+/anime-pilot

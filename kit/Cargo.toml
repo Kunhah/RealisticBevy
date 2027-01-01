@@ -1,0 +1,16 @@
+[package]
+name = "stillwood_kit"
+version = "0.1.0"
+edition = "2024"
+description = "What a game needs besides pictures, for Stillwood: physics, sound, input, triggers, animation, particles, saves"
+
+[dependencies]
+stillwood = { path = "../engine" }
+bevy = { version = "0.20.1", default-features = false, features = ["3d", "ui", "audio", "wav", "serialize"] }
+avian3d = { version = "0.8", default-features = false, features = ["3d", "parry-f32", "debug-plugin", "collider-from-mesh", "bevy_scene", "parallel", "xpbd_joints"] }
+noise = "0.9"
+ron = "0.12"
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+bevy = { version = "0.20.1", default-features = false, features = ["free_camera"] }

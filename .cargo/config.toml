@@ -1,0 +1,3 @@
+[alias]
+editor = ["run", "--release", "--features", "editor", "--"]
+studio = ["run", "--release", "-p", "stillwood_studio", "--"]

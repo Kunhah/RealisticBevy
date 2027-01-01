@@ -1,0 +1,18 @@
+[package]
+name = "stillwood_guest"
+version = "0.1.0"
+edition = "2024"
+description = "Stillwood's levels and editor for Bevy games that were not built on it"
+
+[features]
+# The editor itself. Leave it out of finished games: what was made in it is loaded either way.
+editor = ["dep:stillwood_editor"]
+
+[dependencies]
+stillwood = { path = "../engine" }
+stillwood_kit = { path = "../kit" }
+stillwood_editor = { path = "../editor", optional = true }
+bevy = { version = "0.20.1", default-features = false, features = ["3d", "ui"] }
+
+[dev-dependencies]
+bevy = { version = "0.20.1", default-features = false, features = ["multi_threaded"] }
